@@ -33,6 +33,7 @@ import { escrow, EscrowError } from './engine/escrow.js';
 import { providerRegistry } from './engine/payments.js';
 import { qrToSvgDataUri } from './lib/qr.js';
 import { mountStaticHost } from './lib/staticHost.js';
+import { scannerGuard } from './lib/scannerGuard.js';
 import { createPersistence, shouldSeed } from './lib/persistence.js';
 import { rateLimit, POLICIES, limiterStatus, resetRateLimits, startLimiterSweep } from './lib/rateLimit.js';
 import { subscriptionsService, ENTITLEMENTS } from './engine/subscriptions.js';
@@ -175,6 +176,13 @@ app.get('/media/hls/:name/:segment', (req, res) => {
  * decision and rate limiting depend on.
  */
 app.set('trust proxy', 1);
+
+/**
+ * Scanner paths (/.env, /.git/*, /wp-login.php …) get a plain 404 before any
+ * other middleware, and an IP that keeps probing is blocked for an hour. See
+ * lib/scannerGuard.ts.
+ */
+app.use(scannerGuard());
 
 /**
  * Transport. When certificate paths are supplied the gateway serves HTTPS, so a
