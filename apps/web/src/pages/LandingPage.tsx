@@ -517,6 +517,7 @@ export default function LandingPage() {
           </div>
         </Card>
       </Section>
+      <footer className="p-5 text-center text-white"><a href="https://rubynavinc.com/policies/money#money-terms">Terms of Use</a> · <a href="https://rubynavinc.com/policies/money#money-privacy">Privacy Policy</a> · <a href="https://rubynavinc.com/policies/money#money-cookies">Cookie Policy</a> · <a href="https://rubynavinc.com/policies/money#money-refunds">Refund Policy</a> · <a href="https://rubynavinc.com/policies/money#money-disclaimer">Disclaimer Policy</a></footer>
     </>
   );
 }
